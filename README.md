@@ -2,6 +2,10 @@
 
 Plataforma de forum para entusiastas da musica, organizada como uma API JSON em Django e Django REST Framework.
 
+# Autenticação
+
+Sistema de autenticação JWT (drf_simplejwt) tokens armazenados em cookies HTTPOnly
+
 ## Roadmap do usuario
 
 1. Criar conta e autenticar.

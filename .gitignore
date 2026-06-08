@@ -1,0 +1,95 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Django
+db.sqlite3
+db.sqlite3-journal
+
+# Django media uploads
+media/
+
+# Static collected files
+staticfiles/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# Coverage
+.coverage
+.coverage.*
+htmlcov/
+
+# Testing
+.pytest_cache/
+.tox/
+.nox/
+
+# Type checkers
+.mypy_cache/
+.pyre/
+.pytype/
+
+# Linters
+.ruff_cache/
+
+# IDEs
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Python version managers
+.python-version
+
+# Packaging
+pip-wheel-metadata/
+
+# Sphinx
+docs/_build/
+
+# Celery
+celerybeat-schedule
+
+# Local settings
+local_settings.py
+
+# Backup files
+*.bak
+*.swp
+*.swo
+
+# UV
+.uv/
+
+# Hatch
+.hatch/
+
+# PyCharm
+.idea/
+
+# VS Code workspace
+*.code-workspace
