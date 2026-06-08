@@ -1,0 +1,26 @@
+@baseUrl = http://127.0.0.1:8000
+
+### login
+POST {{baseUrl}}/api/token/
+Content-Type: application/json
+
+{
+    "email": "user1@email.com",
+    "password": "blabla12"
+}
+
+
+### refresh
+POST {{baseUrl}}/api/token/refresh/
+Content-Type: application/json
+
+{
+    "refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc4MDU4MDc2MSwiaWF0IjoxNzgwNDk0MzYxLCJqdGkiOiI1ZjgyYmQ2YTAzOWM0Y2FmOWNjZjUwOGI1MzA5YWUxMiIsInVzZXJfaWQiOiIyIn0.QzxQ4jpoxuW0cYQRmWFztChr-gB1rR99Z-n_YKVe4hQ"
+}
+
+### logout
+POST {{baseUrl}}/api/auth/logout/
+Content-Type: application/json
+X-CSRFToken: prhwqkhZOc7ZmU5jmE0OlmCrkaZ27U0O
+
+GET {{baseUrl}}/api/token/

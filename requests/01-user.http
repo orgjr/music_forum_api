@@ -1,0 +1,11 @@
+@baseUrl = http://127.0.0.1:8000
+
+### create
+POST {{baseUrl}}/api/user/ HTTP/1.1
+Content-Type: application/json
+
+{
+    "email": "user",
+    "password": "blabla12",
+    "repassword": "blabla12"
+}

@@ -1,0 +1,64 @@
+@baseUrl = http://127.0.0.1:8000
+@email = writer@example.com
+@password = testpass123
+@groupId = 1
+@topicId = 1
+
+### List topics
+GET {{baseUrl}}/api/topics/
+Accept: application/json
+
+### Search topics
+GET {{baseUrl}}/api/topics/?search=lancamentos
+Accept: application/json
+
+### Order topics by pinned and creation date
+GET {{baseUrl}}/api/topics/?ordering=-is_pinned,-created_at
+Accept: application/json
+
+### Retrieve topic
+GET {{baseUrl}}/api/topics/{{topicId}}/
+Accept: application/json
+
+### Create topic
+POST {{baseUrl}}/api/topics/
+Accept: application/json
+Content-Type: application/json
+Authorization: Basic {{email}} {{password}}
+
+{
+  "group": {{groupId}},
+  "title": "Melhores lancamentos do mes",
+  "body": "Quais discos voces estao ouvindo agora?",
+  "is_pinned": false,
+  "is_locked": false
+}
+
+### Replace topic
+PUT {{baseUrl}}/api/topics/{{topicId}}/
+Accept: application/json
+Content-Type: application/json
+Authorization: Basic {{email}} {{password}}
+
+{
+  "group": {{groupId}},
+  "title": "Melhores lancamentos do mes",
+  "body": "Atualizando a discussao principal do topico.",
+  "is_pinned": false,
+  "is_locked": false
+}
+
+### Partially update topic
+PATCH {{baseUrl}}/api/topics/{{topicId}}/
+Accept: application/json
+Content-Type: application/json
+Authorization: Basic {{email}} {{password}}
+
+{
+  "is_pinned": true
+}
+
+### Delete topic
+DELETE {{baseUrl}}/api/topics/{{topicId}}/
+Accept: application/json
+Authorization: Basic {{email}} {{password}}

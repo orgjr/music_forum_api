@@ -1,0 +1,59 @@
+@baseUrl = http://127.0.0.1:8000
+@email = moderator@example.com
+@password = testpass123
+@groupId = 1
+
+### List groups
+GET {{baseUrl}}/api/groups/
+Accept: application/json
+
+### Search groups
+GET {{baseUrl}}/api/groups/?search=rock
+Accept: application/json
+
+### Order groups by creation date
+GET {{baseUrl}}/api/groups/?ordering=-created_at
+Accept: application/json
+
+### Retrieve group
+GET {{baseUrl}}/api/groups/{{groupId}}/
+Accept: application/json
+
+### Create group
+POST {{baseUrl}}/api/groups/
+Accept: application/json
+Content-Type: application/json
+Authorization: Basic {{email}} {{password}}
+
+{
+  "name": "Rock Progressivo",
+  "slug": "rock-progressivo",
+  "description": "Discussao sobre albuns, bandas e shows."
+}
+
+### Replace group
+PUT {{baseUrl}}/api/groups/{{groupId}}/
+Accept: application/json
+Content-Type: application/json
+Authorization: Basic {{email}} {{password}}
+
+{
+  "name": "Rock Progressivo",
+  "slug": "rock-progressivo",
+  "description": "Comunidade para discos, bandas, shows e raridades."
+}
+
+### Partially update group
+PATCH {{baseUrl}}/api/groups/{{groupId}}/
+Accept: application/json
+Content-Type: application/json
+Authorization: Basic {{email}} {{password}}
+
+{
+  "description": "Descricao atualizada."
+}
+
+### Delete group
+DELETE {{baseUrl}}/api/groups/{{groupId}}/
+Accept: application/json
+Authorization: Basic {{email}} {{password}}

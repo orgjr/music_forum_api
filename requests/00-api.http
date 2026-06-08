@@ -1,0 +1,9 @@
+@baseUrl = http://127.0.0.1:8000
+
+### API index
+GET {{baseUrl}}/
+Accept: application/json
+
+### DRF router root
+GET {{baseUrl}}/api/
+Accept: application/json

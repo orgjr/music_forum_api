@@ -1,0 +1,59 @@
+@baseUrl = http://127.0.0.1:8000
+@email = user1@email.com
+@password = blabla12
+@profileId = 1
+
+### List profiles
+GET {{baseUrl}}/api/profiles/
+Accept: application/json
+
+### Search profiles
+GET {{baseUrl}}/api/profiles/?search=jazz
+Accept: application/json
+
+### Order profiles by display name
+GET {{baseUrl}}/api/profiles/?ordering=display_name
+Accept: application/json
+
+### Retrieve profile
+GET {{baseUrl}}/api/profiles/{{profileId}}/
+Accept: application/json
+
+### Create profile
+POST {{baseUrl}}/api/profiles/
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzgwNDk0NjYxLCJpYXQiOjE3ODA0OTQzNjEsImp0aSI6ImVkNmJkMzk3MWM0YTRjNGY5Yjg1ZDE3NDUxZmE0ZWZlIiwidXNlcl9pZCI6IjIifQ.7TqYOdwfbVQneaDlUdYDvHWtcT3nXzQkMZr1XkxrUvk
+
+{
+  "display_name": "Jazz Listener",
+  "bio": "Coleciona discos e recomenda albuns.",
+  "favorite_genres": "jazz, soul, blues"
+}
+
+### Replace profile
+PUT {{baseUrl}}/api/profiles/{{profileId}}/
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzgwNDk1MTYzLCJpYXQiOjE3ODA0OTQ4NjMsImp0aSI6ImVhMzAxNGZjODg2ZjRkNzNhNzM3NDY2Y2U4ZTk2NzUxIiwidXNlcl9pZCI6IjIifQ.fV8ifDRFN-QG9N3-ppwOdL41YKLY3XjIR-F0cz8ua10
+
+{
+  "display_name": "Jazz Listener",
+  "bio": "Atualizando o perfil inteiro.",
+  "favorite_genres": "jazz, fusion, soul"
+}
+
+### Partially update profile
+PATCH {{baseUrl}}/api/profiles/{{profileId}}/
+Accept: application/json
+Content-Type: application/json
+Authorization: Basic {{email}} {{password}}
+
+{
+  "bio": "Nova bio curta."
+}
+
+### Delete profile
+DELETE {{baseUrl}}/api/profiles/{{profileId}}/
+Accept: application/json
+Authorization: Basic {{email}} {{password}}

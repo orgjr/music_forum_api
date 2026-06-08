@@ -1,0 +1,73 @@
+@baseUrl = http://127.0.0.1:8000
+@email = commenter@example.com
+@password = testpass123
+@topicId = 1
+@commentId = 1
+@parentCommentId = 1
+
+### List comments
+GET {{baseUrl}}/api/comments/
+Accept: application/json
+
+### Search comments
+GET {{baseUrl}}/api/comments/?search=album
+Accept: application/json
+
+### Order comments by creation date
+GET {{baseUrl}}/api/comments/?ordering=-created_at
+Accept: application/json
+
+### Retrieve comment
+GET {{baseUrl}}/api/comments/{{commentId}}/
+Accept: application/json
+
+### Create comment
+POST {{baseUrl}}/api/comments/
+Accept: application/json
+Content-Type: application/json
+Authorization: Basic {{email}} {{password}}
+
+{
+  "topic": {{topicId}},
+  "parent": null,
+  "body": "Esse album tem uma producao excelente."
+}
+
+### Create reply
+POST {{baseUrl}}/api/comments/
+Accept: application/json
+Content-Type: application/json
+Authorization: Basic {{email}} {{password}}
+
+{
+  "topic": {{topicId}},
+  "parent": {{parentCommentId}},
+  "body": "Concordo, a mixagem tambem ficou muito boa."
+}
+
+### Replace comment
+PUT {{baseUrl}}/api/comments/{{commentId}}/
+Accept: application/json
+Content-Type: application/json
+Authorization: Basic {{email}} {{password}}
+
+{
+  "topic": {{topicId}},
+  "parent": null,
+  "body": "Comentario atualizado por completo."
+}
+
+### Partially update comment
+PATCH {{baseUrl}}/api/comments/{{commentId}}/
+Accept: application/json
+Content-Type: application/json
+Authorization: Basic {{email}} {{password}}
+
+{
+  "body": "Comentario atualizado parcialmente."
+}
+
+### Delete comment
+DELETE {{baseUrl}}/api/comments/{{commentId}}/
+Accept: application/json
+Authorization: Basic {{email}} {{password}}
